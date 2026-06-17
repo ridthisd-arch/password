@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Toolkit</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:20px;
+    background:#111827;
+    box-shadow:0 2px 10px rgba(0,0,0,0.5);
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,255,150,0.2);
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    margin:10px 0;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    background:#00ff99;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.result{
+    margin-top:10px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🛡 Cyber Security Toolkit</h1>
+    <p>Beginner Cyber Security Dashboard</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>🔐 Password Generator</h2>
+        <button onclick="generatePassword()">Generate</button>
+        <p id="passwordResult" class="result"></p>
+    </div>
+
+    <div class="card">
+        <h2>💪 Password Strength</h2>
+        <input type="password" id="strengthInput" placeholder="Enter password">
+        <button onclick="checkStrength()">Check</button>
+        <p id="strengthResult" class="result"></p>
+    </div>
+
+    <div class="card">
+        <h2>🎣 Phishing Detector</h2>
+        <input type="text" id="phishingInput" placeholder="Paste email text">
+        <button onclick="checkPhishing()">Analyze</button>
+        <p id="phishingResult" class="result"></p>
+    </div>
+
+</div>
+
+<script>
+
+function generatePassword(){
+    const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
+    let pass="";
+    for(let i=0;i<12;i++){
+        pass+=chars.charAt(Math.floor(Math.random()*chars.length));
+    }
+    document.getElementById("passwordResult").innerText=pass;
+}
+
+function checkStrength(){
+    let p=document.getElementById("strengthInput").value;
+
+    if(p.length<8){
+        document.getElementById("strengthResult").innerText="🔴 Weak";
+    }
+    else if(p.length<12){
+        document.getElementById("strengthResult").innerText="🟡 Medium";
+    }
+    else{
+        document.getElementById("strengthResult").innerText="🟢 Strong";
+    }
+}
+
+function checkPhishing(){
+    let text=document.getElementById("phishingInput").value.toLowerCase();
+
+    let words=["urgent","click here","verify account","bank","password"];
+
+    let found=words.some(word=>text.includes(word));
+
+    if(found){
+        document.getElementById("phishingResult").innerText=
+        "🚨 Suspicious Message";
+    }
+    else{
+        document.getElementById("phishingResult").innerText=
+        "✅ Looks Safe";
+    }
+}
+
+</script>
+
+</body>
+</html>
